@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Food Expiry Tracker</title>
+
+<style>
+body{
+    font-family: Arial;
+    background:#f4f4f4;
+    text-align:center;
+}
+
+.container{
+    background:white;
+    width:350px;
+    margin:auto;
+    padding:20px;
+    margin-top:100px;
+    border-radius:10px;
+    box-shadow:0px 0px 10px gray;
+}
+
+input,select{
+    width:90%;
+    padding:8px;
+    margin:10px;
+}
+
+button{
+    background:green;
+    color:white;
+    border:none;
+    padding:10px 20px;
+    cursor:pointer;
+}
+
+#result{
+    margin-top:15px;
+    font-weight:bold;
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h2>Food Expiry Tracker</h2>
+
+<input type="text" id="food" placeholder="Food Name">
+
+<br>
+
+<label>Cooking Time</label><br>
+<input type="time" id="cookTime">
+
+<br>
+
+<label>Food Type</label><br>
+<select id="foodType">
+<option value="4">Cooked Rice (4 hours)</option>
+<option value="6">Curry (6 hours)</option>
+<option value="12">Snacks (12 hours)</option>
+<option value="24">Bakery Items (24 hours)</option>
+</select>
+
+<br>
+
+<button onclick="checkExpiry()">Check Expiry</button>
+
+<p id="result"></p>
+
+</div>
+
+<script>
+
+function checkExpiry(){
+
+let cookTime=document.getElementById("cookTime").value;
+let safeHours=document.getElementById("foodType").value;
+
+let now=new Date();
+
+let cook=new Date();
+let time=cookTime.split(":");
+
+cook.setHours(time[0]);
+cook.setMinutes(time[1]);
+
+cook.setHours(cook.getHours()+parseInt(safeHours));
+
+if(now>cook){
+
+document.getElementById("result").innerHTML=
+"⚠ Food Expired! Send to Compost / Animal Feed";
+
+document.getElementById("result").style.color="red";
+
+}
+
+else{
+
+document.getElementById("result").innerHTML=
+"✅ Food Safe Until: "+cook.toLocaleTimeString();
+
+document.getElementById("result").style.color="green";
+
+}
+
+}
+
+</script>
+
+</body>
+</html>
